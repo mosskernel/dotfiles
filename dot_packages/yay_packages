@@ -5,3 +5,6 @@ postman-bin
 playwright
 redis-cli
 python-eduvpn-client
+github-cli-git
+netbird
+netbird-ui-bin

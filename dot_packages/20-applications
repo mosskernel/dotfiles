@@ -5,12 +5,15 @@ okular
 htop
 arduino-cli
 xournalpp
+texlive-latexextra
 docker
 docker-compose
 docker-buildx
 chromium
 libreoffice-fresh
+inkscape
 discord
+steam
 dbeaver
 openvpn
 python-django

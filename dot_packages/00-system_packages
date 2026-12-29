@@ -2,6 +2,8 @@ base
 linux
 linux-firmware
 amd-ucode
+grub
+dosfstools
 openssh
 sudo
 zsh
@@ -17,6 +19,7 @@ man-db
 man-pages
 wget
 debugedit
+base-devel
 fakeroot
 go
 make
@@ -25,6 +28,7 @@ gcc
 pkgconf
 xdg-user-dirs
 npm
+pnpm
 fd
 ripgrep
 fuse2
@@ -34,13 +38,18 @@ autoconf
 bison
 dos2unix
 flex
+help2man
 lldb
 llvm
 networkmanager
+bind
 postgresql
 pre-commit
+act
+actionlint
 protobuf
 protobuf-c
+zola
 tree
 wmctrl
 bat
@@ -51,6 +60,7 @@ eza
 fastfetch
 fzf
 perf
+valgrind
 starship
 zoxide
 zsh-autosuggestions
