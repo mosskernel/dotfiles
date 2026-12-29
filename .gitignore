@@ -18,6 +18,7 @@
 !.config/**
 
 .config/github-copilot/
+.config/gh/
 .config/dconf/
 .config/go/
 .config/mozilla/
