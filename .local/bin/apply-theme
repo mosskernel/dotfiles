@@ -35,6 +35,14 @@ set_kitty_colors() {
     done
 }
 
+set_borders() {
+    # The Lua config parser rejects `hyprctl keyword`, so go through eval
+    hyprctl eval "hl.config({ general = { col = {
+        active_border = { colors = { \"$1\", \"$2\" }, angle = 45 },
+        inactive_border = \"$3\",
+    } } })"
+}
+
 apply_dark() {
     # 1. Hyprpaper Wallpaper
     set_wallpaper "$DARK_WALL"
@@ -51,8 +59,7 @@ apply_dark() {
 	sed -i 's|^@theme.*|@theme "/home/twan/.config/rofi/themes/mosskernel.rasi"|' ~/.config/rofi/config.rasi
 
     # 5. Hyprland Borders
-    hyprctl keyword general:col.active_border "rgba(5dff9bff) rgba(8bb347ff) 45deg"
-    hyprctl keyword general:col.inactive_border "rgba(898b96aa)"
+    set_borders "rgba(5dff9bff)" "rgba(8bb347ff)" "rgba(898b96aa)"
 
     # 6. Terminal Colors
     set_kitty_colors "$HOME/.config/kitty/mosskernel.conf"
@@ -84,8 +91,7 @@ apply_light() {
 	sed -i 's|^@theme.*|@theme "/home/twan/.config/rofi/themes/mosskernel-light.rasi"|' ~/.config/rofi/config.rasi
 
     # 5. Hyprland Borders
-    hyprctl keyword general:col.active_border "rgba(08783fff) rgba(626d12ff) 45deg"
-    hyprctl keyword general:col.inactive_border "rgba(676e5baa)"
+    set_borders "rgba(08783fff)" "rgba(626d12ff)" "rgba(676e5baa)"
 
     # 6. Terminal Colors
     set_kitty_colors "$HOME/.config/kitty/mosskernel-light.conf"
