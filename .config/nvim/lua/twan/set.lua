@@ -7,3 +7,6 @@ vim.o.number = true
 vim.o.relativenumber = true
 
 vim.opt.laststatus = 3
+
+-- Colours: colors/mosskernel.lua follows 'background' (dark or light)
+vim.cmd.colorscheme("mosskernel")

@@ -1,3 +1,4 @@
+# Named colours come from kitty, so the prompt follows dark and light
 add_newline = false
 format = """
 $directory\
@@ -6,24 +7,24 @@ $git_status\
 $character"""
 
 [directory]
-style = "bold #ebbcba" # rose
+style = "bold bright-green" # core
 truncation_length = 3
 truncate_to_repo = true
 
 [git_branch]
 symbol = " "
-style = "#c4a7e7" # iris
+style = "green" # moss
 format = "[$symbol$branch]($style) "
 
 [git_status]
-style = "#eb6f92" # love
+style = "red" # redstone
 format = "([$all_status$ahead_behind]($style) )"
 
 [character]
-success_symbol = "[❯](#9ccfd8)" # foam
-error_symbol = "[❯](#eb6f92)"   # love
+success_symbol = "[❯](bright-green)" # core
+error_symbol = "[❯](red)"            # redstone
 
 [cmd_duration]
 min_time = 2_000
-style = "#f6c177" # gold
+style = "yellow" # glowberry
 format = "took [$duration]($style) "

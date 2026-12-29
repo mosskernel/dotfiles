@@ -8,8 +8,8 @@ fi
 STATE_FILE="$HOME/.cache/current_theme"
 CURRENT=$(cat "$STATE_FILE" 2>/dev/null || echo "dark")
 
-DARK_WALL="$HOME/.config/hypr/assets/rose-pine-moon-wallpaper.jpeg"
-LIGHT_WALL="$HOME/.config/hypr/assets/rose-pine-dawn-wallpaper.jpeg"
+DARK_WALL="$HOME/.config/hypr/assets/mosskernel-wallpaper.png"
+LIGHT_WALL="$HOME/.config/hypr/assets/mosskernel-light-wallpaper.png"
 
 set_wallpaper() {
     local target="$1"
@@ -44,27 +44,27 @@ apply_dark() {
     gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita-dark'
 
     # 3. SwayNC Theme
-    ln -sf "$HOME/.config/swaync/rose-pine.css" "$HOME/.config/swaync/theme.css"
+    ln -sf "$HOME/.config/swaync/mosskernel.css" "$HOME/.config/swaync/theme.css"
     swaync-client -rs
 
     # 4. Rofi Theme
-	sed -i 's|^@theme.*|@theme "/home/twan/.config/rofi/themes/rose-pine.rasi"|' ~/.config/rofi/config.rasi
+	sed -i 's|^@theme.*|@theme "/home/twan/.config/rofi/themes/mosskernel.rasi"|' ~/.config/rofi/config.rasi
 
     # 5. Hyprland Borders
-    hyprctl keyword general:col.active_border "rgba(ebbcbaff) rgba(c4a7e7ff) 45deg"
-    hyprctl keyword general:col.inactive_border "rgba(6e6a86aa)"
+    hyprctl keyword general:col.active_border "rgba(5dff9bff) rgba(8bb347ff) 45deg"
+    hyprctl keyword general:col.inactive_border "rgba(898b96aa)"
 
     # 6. Terminal Colors
-    set_kitty_colors "$HOME/.config/kitty/rose-pine.conf"
+    set_kitty_colors "$HOME/.config/kitty/mosskernel.conf"
 
     # 7. Set environment variables for bat and fzf
     cat << 'EOF' > "$HOME/.cache/theme-env"
 export BAT_THEME="base16"
-export FZF_DEFAULT_OPTS="--color=bg+:#26233a,bg:#191724,spinner:#ebbcba,hl:#eb6f92,fg:#e0def4,header:#eb6f92,info:#c4a7e7,pointer:#ebbcba,marker:#ebbcba,fg+:#e0def4,prompt:#c4a7e7,hl+:#eb6f92"
+export FZF_DEFAULT_OPTS="--color=bg+:#2b2b31,bg:#18191d,spinner:#5dff9b,hl:#8bb347,fg:#e0e6da,header:#8bb347,info:#5fcfc4,pointer:#5dff9b,marker:#5dff9b,fg+:#e0e6da,prompt:#5dff9b,hl+:#5dff9b"
 EOF
 
     # 8. Waybar Theme
-    ln -sf "$HOME/.config/waybar/rose-pine.css" "$HOME/.config/waybar/theme.css"
+    ln -sf "$HOME/.config/waybar/mosskernel.css" "$HOME/.config/waybar/theme.css"
     killall -SIGUSR2 waybar
 }
 
@@ -77,27 +77,27 @@ apply_light() {
     gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita'
 
     # 3. SwayNC Theme
-    ln -sf "$HOME/.config/swaync/rose-pine-dawn.css" "$HOME/.config/swaync/theme.css"
+    ln -sf "$HOME/.config/swaync/mosskernel-light.css" "$HOME/.config/swaync/theme.css"
     swaync-client -rs
 
     # 4. Rofi Theme
-	sed -i 's|^@theme.*|@theme "/home/twan/.config/rofi/themes/rose-pine-dawn.rasi"|' ~/.config/rofi/config.rasi
+	sed -i 's|^@theme.*|@theme "/home/twan/.config/rofi/themes/mosskernel-light.rasi"|' ~/.config/rofi/config.rasi
 
     # 5. Hyprland Borders
-    hyprctl keyword general:col.active_border "rgba(d7827eff) rgba(907aa9ff) 45deg"
-    hyprctl keyword general:col.inactive_border "rgba(9893a5aa)"
+    hyprctl keyword general:col.active_border "rgba(08783fff) rgba(626d12ff) 45deg"
+    hyprctl keyword general:col.inactive_border "rgba(676e5baa)"
 
     # 6. Terminal Colors
-    set_kitty_colors "$HOME/.config/kitty/rose-pine-dawn.conf"
+    set_kitty_colors "$HOME/.config/kitty/mosskernel-light.conf"
 
     # 7. Set environment variables for bat and fzf
     cat << 'EOF' > "$HOME/.cache/theme-env"
 export BAT_THEME="base16-256"
-export FZF_DEFAULT_OPTS="--color=bg+:#f2e9e1,bg:#faf4ed,spinner:#d7827e,hl:#b4637a,fg:#575279,header:#b4637a,info:#907aa9,pointer:#d7827e,marker:#d7827e,fg+:#575279,prompt:#907aa9,hl+:#b4637a"
+export FZF_DEFAULT_OPTS="--color=bg+:#e6e9d9,bg:#f3f4ea,spinner:#08783f,hl:#626d12,fg:#2b2b31,header:#626d12,info:#0f6a80,pointer:#08783f,marker:#08783f,fg+:#2b2b31,prompt:#08783f,hl+:#08783f"
 EOF
 
     # 8. Waybar Theme
-    ln -sf "$HOME/.config/waybar/rose-pine-dawn.css" "$HOME/.config/waybar/theme.css"
+    ln -sf "$HOME/.config/waybar/mosskernel-light.css" "$HOME/.config/waybar/theme.css"
     killall -SIGUSR2 waybar
 }
 

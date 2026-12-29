@@ -1,20 +1,20 @@
------------------------------
----- ROSÉ PINE CONSTANTS ----
------------------------------
--- Base Palette: https://rosepinetheme.com/palette/
-local rp = {
-    base    = "rgba(191724ee)",
-    surface = "rgba(1f1d2eee)",
-    overlay = "rgba(26233aee)",
-    muted   = "rgba(6e6a86aa)",
-    subtle  = "rgba(908caaaa)",
-    text    = "rgba(e0def4ff)",
-    love    = "rgba(eb6f92ff)",
-    gold    = "rgba(f6c177ff)",
-    rose    = "rgba(ebbcbaff)",
-    pine    = "rgba(31748fff)",
-    foam    = "rgba(9ccfd8ff)",
-    iris    = "rgba(c4a7e7ff)",
+------------------------------
+---- MOSSKERNEL CONSTANTS ----
+------------------------------
+local mk = {
+    base       = "rgba(18191dee)",
+    surface    = "rgba(202126ee)",
+    overlay    = "rgba(2b2b31ee)",
+    muted      = "rgba(898b96aa)",
+    subtle     = "rgba(adb0b5aa)",
+    text       = "rgba(e0e6daff)",
+    core       = "rgba(5dff9bff)",
+    moss       = "rgba(8bb347ff)",
+    redstone   = "rgba(ff6b61ff)",
+    glowberry  = "rgba(f2b84bff)",
+    lapis      = "rgba(7aa5f5ff)",
+    prismarine = "rgba(5fcfc4ff)",
+    amethyst   = "rgba(c49bf0ff)",
 }
 
 ------------------
@@ -109,11 +109,11 @@ hl.config({
         gaps_in             = 4,
         gaps_out            = 8,
         col = {
-            -- Crisp Rosé to Iris gradient on active focus; subdued Muted on inactive
-            active_border   = { colors = { rp.rose, rp.iris }, angle = 45 },
-            inactive_border = rp.muted,
-            nogroup_border          = rp.love,
-            nogroup_border_active   = rp.pine,
+            -- Core to Moss gradient on active focus; subdued Muted on inactive
+            active_border   = { colors = { mk.core, mk.moss }, angle = 45 },
+            inactive_border = mk.muted,
+            nogroup_border          = mk.redstone,
+            nogroup_border_active   = mk.lapis,
         },
         layout              = "dwindle",
         no_focus_fallback   = true,
@@ -149,7 +149,7 @@ hl.config({
             enabled      = true,
             range        = 16,
             render_power = 3,
-            color        = rp.base,
+            color        = mk.base,
         },
     },
 

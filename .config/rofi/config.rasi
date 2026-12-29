@@ -9,7 +9,7 @@ configuration {
 }
 
 /* Import symlinked theme */
-@theme "/home/twan/.config/rofi/themes/rose-pine.rasi"
+@theme "/home/twan/.config/rofi/themes/mosskernel.rasi"
 
 * {
     background-color: transparent;
