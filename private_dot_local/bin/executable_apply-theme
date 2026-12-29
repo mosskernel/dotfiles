@@ -48,8 +48,10 @@ apply_dark() {
     set_wallpaper "$DARK_WALL"
 
     # 2. GTK / Flatpak / Web Browsers
-    gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
+    # color-scheme must come last: a GTK theme change after it leaves
+    # Electron apps (Discord) stuck in light mode
     gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita-dark'
+    gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
 
     # 3. SwayNC Theme
     ln -sf "$HOME/.config/swaync/mosskernel.css" "$HOME/.config/swaync/theme.css"
@@ -80,8 +82,10 @@ apply_light() {
     set_wallpaper "$LIGHT_WALL"
 
     # 2. GTK / Flatpak / Web Browsers
-    gsettings set org.gnome.desktop.interface color-scheme 'prefer-light'
+    # color-scheme must come last: a GTK theme change after it leaves
+    # Electron apps (Discord) stuck in light mode
     gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita'
+    gsettings set org.gnome.desktop.interface color-scheme 'prefer-light'
 
     # 3. SwayNC Theme
     ln -sf "$HOME/.config/swaync/mosskernel-light.css" "$HOME/.config/swaync/theme.css"
