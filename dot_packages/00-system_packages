@@ -45,6 +45,7 @@ tree
 wmctrl
 bat
 brightnessctl
+chezmoi
 cliphist
 eza
 fastfetch
