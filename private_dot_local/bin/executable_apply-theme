@@ -56,7 +56,7 @@ apply_dark() {
     swaync-client -rs
 
     # 4. Rofi Theme
-	sed -i 's|^@theme.*|@theme "/home/twan/.config/rofi/themes/mosskernel.rasi"|' ~/.config/rofi/config.rasi
+    ln -sf "$HOME/.config/rofi/themes/mosskernel.rasi" "$HOME/.config/rofi/theme.rasi"
 
     # 5. Hyprland Borders
     set_borders "rgba(5dff9bff)" "rgba(8bb347ff)" "rgba(898b96aa)"
@@ -88,7 +88,7 @@ apply_light() {
     swaync-client -rs
 
     # 4. Rofi Theme
-	sed -i 's|^@theme.*|@theme "/home/twan/.config/rofi/themes/mosskernel-light.rasi"|' ~/.config/rofi/config.rasi
+    ln -sf "$HOME/.config/rofi/themes/mosskernel-light.rasi" "$HOME/.config/rofi/theme.rasi"
 
     # 5. Hyprland Borders
     set_borders "rgba(08783fff)" "rgba(626d12ff)" "rgba(676e5baa)"
