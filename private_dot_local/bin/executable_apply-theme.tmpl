@@ -17,8 +17,12 @@ set_wallpaper() {
     hyprctl hyprpaper preload "$target"
     
     # Assign to monitors (no trailing spaces after commas)
+{{- if eq .chezmoi.hostname "laptop" }}
+    hyprctl hyprpaper wallpaper "eDP-1,$target"
+{{- else }}
     hyprctl hyprpaper wallpaper "DP-1,$target"
     hyprctl hyprpaper wallpaper "DP-3,$target"
+{{- end }}
 }
 
 set_kitty_colors() {

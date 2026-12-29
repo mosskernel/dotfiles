@@ -1,5 +1,13 @@
 preload = /home/twan/.config/hypr/assets/mosskernel-wallpaper.png
 splash = false
+{{- if eq .chezmoi.hostname "laptop" }}
+
+wallpaper {
+    monitor = eDP-1
+    path = /home/twan/.config/hypr/assets/mosskernel-wallpaper.png
+    fit_mode = cover
+}
+{{- else }}
 
 wallpaper {
     monitor = DP-1
@@ -12,4 +20,5 @@ wallpaper {
     path = /home/twan/.config/hypr/assets/mosskernel-wallpaper.png
     fit_mode = cover
 }
+{{- end }}
 

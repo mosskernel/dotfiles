@@ -73,6 +73,15 @@ hl.env("GTK_THEME",             "Adwaita-dark")
 ------------------
 ---- MONITORS ----
 ------------------
+{{- if eq .chezmoi.hostname "laptop" }}
+
+hl.monitor({
+    output   = "eDP-1",
+    mode     = "highres",
+    position = "auto",
+    scale    = "1",
+})
+{{- else }}
 
 hl.monitor({
     output   = "DP-1",
@@ -87,10 +96,17 @@ hl.monitor({
     position = "auto",
     scale    = "auto",
 })
+{{- end }}
 
 --------------------
 ---- WORKSPACES ----
 --------------------
+{{- if eq .chezmoi.hostname "laptop" }}
+
+for i = 1, 10 do
+    hl.workspace_rule({ workspace = tostring(i), monitor = "eDP-1" })
+end
+{{- else }}
 
 for i = 1, 5 do
     hl.workspace_rule({ workspace = tostring(i), monitor = "DP-1" })
@@ -98,6 +114,7 @@ end
 for i = 6, 10 do
     hl.workspace_rule({ workspace = tostring(i), monitor = "DP-3" })
 end
+{{- end }}
 
 -----------------------
 ---- LOOK AND FEEL ----
